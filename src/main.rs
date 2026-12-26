@@ -1,7 +1,10 @@
 use anyhow::{anyhow, Result};
 use clap::{Parser, Subcommand};
+use samyama_sdg::costrata::{stream_costrata, CoStrataConfig};
 use samyama_sdg::dictionary::DataDictionary;
 use samyama_sdg::engine::{execute_schema, OutputFormat};
+use samyama_sdg::graphrepro::{stream_graphrepro, GraphReproSpec};
+use samyama_sdg::scalesketch::{stream_scalesketch, ScaleSketchSpec};
 use samyama_sdg::schema::CompiledSchema;
 use samyama_sdg::telecom::{generate_telecom, validate_telecom, TelecomConfig};
 use samyama_sdg::validate_schema::validate_schema_output;
@@ -103,6 +106,56 @@ enum Command {
         /// Format to benchmark: csv, graph, or both
         #[arg(long, default_value = "csv")]
         format: String,
+    },
+    /// Stream a multi-scale ScaleSketch relational+graph+vector dataset with planted Bayes posteriors
+    Scalesketch {
+        #[arg(long, default_value_t = 20_000)]
+        base_nodes: u64,
+        #[arg(long, default_value_t = 100_000)]
+        base_edges: u64,
+        #[arg(long, default_value_t = 1.0)]
+        scale_v: f64,
+        #[arg(long, default_value_t = 1.15)]
+        gamma: f64,
+        #[arg(long, default_value_t = 1)]
+        scale_schema: usize,
+        #[arg(long, default_value_t = DEFAULT_SEED)]
+        seed: u64,
+        /// Optional output directory (omit for zero-allocation O(1)-RAM throughput benchmark)
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Stream co-partitioned multi-join CoStrata tables for exact post-join COUNT(DISTINCT) reproduction
+    Costrata {
+        #[arg(long, default_value_t = 1_000_000)]
+        target_rows: u64,
+        #[arg(long, default_value_t = 32)]
+        corr_window: u64,
+        #[arg(long, default_value_t = DEFAULT_SEED)]
+        seed: u64,
+        /// Optional output directory for customer.tbl / orders.tbl / lineitem.tbl
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Stream a motif-, assortativity-, and conditional-vMF-aware GraphRepro property-vector dataset
+    Graphrepro {
+        #[arg(long, default_value_t = 100_000)]
+        nodes: u64,
+        #[arg(long, default_value_t = 1_000_000)]
+        edges: u64,
+        #[arg(long, default_value_t = 16)]
+        blocks: u64,
+        #[arg(long, default_value_t = 0.78)]
+        intra_block_prob: f64,
+        #[arg(long, default_value_t = 0.42)]
+        wedge_closure_prob: f64,
+        #[arg(long, default_value_t = 16)]
+        d_vec: usize,
+        #[arg(long, default_value_t = DEFAULT_SEED)]
+        seed: u64,
+        /// Optional output directory for nodes.jsonl / edges.csv
+        #[arg(long)]
+        out: Option<PathBuf>,
     },
 }
 
@@ -335,6 +388,64 @@ fn main() -> Result<()> {
             if let Some(out_p) = out_json {
                 fs::write(out_p, &pretty)?;
             }
+        }
+        Command::Scalesketch {
+            base_nodes,
+            base_edges,
+            scale_v,
+            gamma,
+            scale_schema,
+            seed,
+            out,
+        } => {
+            let spec = ScaleSketchSpec {
+                base_nodes,
+                base_edges,
+                scale_v,
+                gamma,
+                scale_schema,
+                seed,
+                ..ScaleSketchSpec::default()
+            };
+            let rep = stream_scalesketch(&spec, out.as_deref())?;
+            println!("{}", serde_json::to_string_pretty(&rep)?);
+        }
+        Command::Costrata {
+            target_rows,
+            corr_window,
+            seed,
+            out,
+        } => {
+            let cfg = CoStrataConfig {
+                target_rows,
+                corr_window,
+                seed,
+            };
+            let rep = stream_costrata(&cfg, out.as_deref())?;
+            println!("{}", serde_json::to_string_pretty(&rep)?);
+        }
+        Command::Graphrepro {
+            nodes,
+            edges,
+            blocks,
+            intra_block_prob,
+            wedge_closure_prob,
+            d_vec,
+            seed,
+            out,
+        } => {
+            let spec = GraphReproSpec {
+                nodes,
+                edges,
+                blocks,
+                intra_block_prob,
+                wedge_closure_prob,
+                d_vec,
+                seed,
+                ..GraphReproSpec::default()
+            };
+            let rep = stream_graphrepro(&spec, out.as_deref())?;
+            println!("{}", serde_json::to_string_pretty(&rep)?);
         }
     }
     Ok(())

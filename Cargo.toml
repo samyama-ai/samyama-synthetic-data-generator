@@ -1,6 +1,6 @@
 [package]
 name = "samyama-sdg"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 description = "Samyama Synthetic Data Compiler: Declarative GraphQL @count + Regex/Ontology Data Dictionary & Causal Graph Generator"
 license = "Apache-2.0"

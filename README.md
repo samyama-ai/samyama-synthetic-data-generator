@@ -14,6 +14,10 @@ Seeded, labelled, ontology-bound synthetic data compiler with $O(1)$-memory refe
 2. **Layer 2 — Domain Causal Process & Ground-Truth Packs (`configs/telecom/*.yaml`):**
    - **Vocabulary-bound:** Binds every class and enumeration to samyama-ontologies (term builds are vendored under `tests/fixtures/ontology-build/`) builds (`NORIA-O`, `RFC 8632`, `TMF642`) with SHA-256 provenance (`binding.json`).
    - **Causal ground truth (`ground_truth.jsonl`):** Simulates fault propagation over real Internet Topology Zoo backbones (`CC BY 4.0`) and emits machine-scorable root-cause labels alongside noisy operational streams (`alarms.stream.jsonl`).
+3. **Layer 3 — Strategic Benchmarking & $O(1)$-Memory Regeneration Primitives (`scalesketch`, `costrata`, `graphrepro`):**
+   - **`sdg-rs scalesketch` (`src/scalesketch.rs`):** Multi-scale $(s_V, \gamma, s_S)$ relational, graph, and vector-summary streaming compiler with super-linear densification ($M_s = \mathrm{round}(M_0 s_V^\gamma)$), Feistel-bijective homophilous hub edges, and exact analytical planted Bayes posteriors $P^*(Y = 1 \mid G, X)$.
+   - **`sdg-rs costrata` (`src/costrata.rs`):** Co-partitioned index-bijective primary-key stratification ($[0, N_P) = \bigsqcup_b I_{P,b}$) across multi-hop join chains (`Customer <- Orders <- Lineitem`) guaranteeing `0` orphan foreign keys, exact post-join `COUNT(DISTINCT)` survival, and tunable sort-order clustering (`--corr-window`).
+   - **`sdg-rs graphrepro` (`src/graphrepro.rs`):** Block-assortative, wedge/triangle-closing, and predicate-rank-coupled unit-hypersphere von Mises-Fisher (`vMF`) property-vector streaming regenerator for reproducing `WCOJ`-vs-`BinaryExpand` and `Filtered-ANN` execution-plan crossovers.
 
 ## Quickstart
 
@@ -39,6 +43,11 @@ cargo build --release
 # Run the Telecom NOC causal alarm-storm generator & validator in native Rust
 ./target/release/sdg-rs generate configs/telecom/small.yaml --out out/telecom-small-rs
 ./target/release/sdg-rs validate out/telecom-small-rs
+
+# Strategic benchmarking & O(1)-memory regeneration subcommands
+./target/release/sdg-rs scalesketch --scale-v 16.0 --gamma 1.25 --scale-schema 2
+./target/release/sdg-rs costrata --target-rows 5000000 --corr-window 32
+./target/release/sdg-rs graphrepro --nodes 100000 --edges 1000000 --blocks 16 --d-vec 16
 ```
 
 ### Python CLI (`sdg`)

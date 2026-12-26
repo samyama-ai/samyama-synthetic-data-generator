@@ -11,12 +11,19 @@
 //! 2. **Layer 2 — Causal Process & Ground-Truth Simulator**:
 //!    Ontology-bound (`ontology.rs`) Telecom NOC alarm-storm simulation (`telecom.rs`) with
 //!    leak-free `ground_truth.jsonl` and `alarms.stream.jsonl`.
+//! 3. **Layer 3 — Strategic Benchmarking & Multi-Scale Regeneration Primitives**:
+//!    - `scalesketch`: Multi-scale `(s_V, gamma, s_S)` synthetic compilation with planted Bayes posteriors.
+//!    - `costrata`: Co-partitioned Feistel primary-key strata for exact multi-join `COUNT(DISTINCT)` & plan reproduction.
+//!    - `graphrepro`: Motif-closing, block-assortative, conditional-vMF property-vector streaming regenerator.
 
+pub mod costrata;
 pub mod dictionary;
 pub mod engine;
+pub mod graphrepro;
 pub mod ontology;
 pub mod regex_gen;
 pub mod rng;
+pub mod scalesketch;
 pub mod schema;
 pub mod sql_frontend;
 pub mod telecom;
