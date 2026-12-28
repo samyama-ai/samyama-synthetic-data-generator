@@ -1,0 +1,97 @@
+{
+  "about": "Numbers from arXiv:2611.11295 (Tables I-IV and the Q2 conformance counts) that run.sh regenerates (Table IV only with --with-adult). Counts and statistics are compared exactly; Table IV entries are [value as printed, decimals printed] and are compared after rounding; paper_* timing fields are shown next to the re-measured values and are not compared.",
+  "seed": 20261019,
+  "table1_counts": [
+    {
+      "schema": "health_clinic.graphql",
+      "format": "csv",
+      "runs": [
+        {"scale": 1, "total_records": 1000, "total_edges": 0, "paper_ms": 2.15, "paper_rss_mib": 7.7},
+        {"scale": 10, "total_records": 10000, "total_edges": 0, "paper_ms": 5.95, "paper_rss_mib": 7.9},
+        {"scale": 100, "total_records": 100000, "total_edges": 0, "paper_ms": 27.95, "paper_rss_mib": 18.0},
+        {"scale": 1000, "total_records": 1000000, "total_edges": 0, "paper_ms": 172.43, "paper_rss_mib": 35.3},
+        {"scale": 5000, "total_records": 5000000, "total_edges": 0, "paper_ms": 808.56, "paper_rss_mib": 35.1}
+      ]
+    },
+    {
+      "schema": "health_clinic.graphql",
+      "format": "both",
+      "runs": [
+        {"scale": 1, "total_records": 1000, "total_edges": 1150, "paper_ms": 2.9, "paper_rss_mib": 8.1},
+        {"scale": 10, "total_records": 10000, "total_edges": 11500, "paper_ms": 13.99, "paper_rss_mib": 12.2},
+        {"scale": 100, "total_records": 100000, "total_edges": 115000, "paper_ms": 63.52, "paper_rss_mib": 46.2},
+        {"scale": 1000, "total_records": 1000000, "total_edges": 1150000, "paper_ms": 438.7, "paper_rss_mib": 125.7},
+        {"scale": 5000, "total_records": 5000000, "total_edges": 5750000, "paper_ms": 1944.36, "paper_rss_mib": 132.3}
+      ]
+    },
+    {
+      "schema": "ecommerce.graphql",
+      "format": "csv",
+      "runs": [
+        {"scale": 1, "total_records": 1000, "total_edges": 0, "paper_ms": 1.96, "paper_rss_mib": 7.7},
+        {"scale": 10, "total_records": 10000, "total_edges": 0, "paper_ms": 5.87, "paper_rss_mib": 8.1},
+        {"scale": 100, "total_records": 100000, "total_edges": 0, "paper_ms": 23.91, "paper_rss_mib": 14.3},
+        {"scale": 1000, "total_records": 1000000, "total_edges": 0, "paper_ms": 128.79, "paper_rss_mib": 31.4},
+        {"scale": 5000, "total_records": 5000000, "total_edges": 0, "paper_ms": 676.12, "paper_rss_mib": 31.4}
+      ]
+    },
+    {
+      "schema": "university.graphql",
+      "format": "csv",
+      "runs": [
+        {"scale": 1, "total_records": 1000, "total_edges": 0, "paper_ms": 1.95, "paper_rss_mib": 7.7},
+        {"scale": 10, "total_records": 10000, "total_edges": 0, "paper_ms": 7.74, "paper_rss_mib": 8.2},
+        {"scale": 100, "total_records": 100000, "total_edges": 0, "paper_ms": 20.48, "paper_rss_mib": 17.2},
+        {"scale": 1000, "total_records": 1000000, "total_edges": 0, "paper_ms": 147.15, "paper_rss_mib": 31.1},
+        {"scale": 5000, "total_records": 5000000, "total_edges": 0, "paper_ms": 698.24, "paper_rss_mib": 32.4}
+      ]
+    }
+  ],
+  "table2_health_clinic_100k": {
+    "summary": {"conformance_errors": 0, "entities_checked": 5, "rows_checked": 100000, "foreign_keys_checked": 115000, "temporal_constraints_checked": 90000, "regex_fields_checked": 45000},
+    "fk_degree_realism": {
+      "Appointment.doctor->Doctor": {"total_references": 40000, "referenced_targets": 3208, "target_population": 5000, "coverage_ratio": 0.642, "max_in_degree": 8173, "p90_in_degree": 6, "gini": 0.907},
+      "Appointment.patient->Patient": {"total_references": 40000, "referenced_targets": 17302, "target_population": 20000, "coverage_ratio": 0.865, "max_in_degree": 10, "p90_in_degree": 4, "gini": 0.386},
+      "Claim.appointment->Appointment": {"total_references": 15000, "referenced_targets": 12464, "target_population": 40000, "coverage_ratio": 0.312, "max_in_degree": 6, "p90_in_degree": 1, "gini": 0.733},
+      "Diagnosis.appointment->Appointment": {"total_references": 20000, "referenced_targets": 15718, "target_population": 40000, "coverage_ratio": 0.393, "max_in_degree": 5, "p90_in_degree": 1, "gini": 0.674}
+    }
+  },
+  "conformance_health_clinic_1m": {"conformance_errors": 0, "entities_checked": 5, "rows_checked": 1000000, "foreign_keys_checked": 1150000, "temporal_constraints_checked": 900000, "regex_fields_checked": 450000},
+  "table3_telecom": {
+    "small": {
+      "rust": {"alarms": 1930, "conformance_errors": 0, "eval_incidents_scored": 40, "faults": 70},
+      "python": {"alarms": 1572, "baselines": {"earliest_critical": {"top1": 0.625, "top3": 0.625}, "most_alarmed": {"top1": 0.25, "top3": 0.475}, "most_recent_change": {"top1": 0.225, "top3": 0.225}, "random_alarmed": {"top1": 0.225, "top3": 0.425}}, "conformance_errors": 0, "eval_incidents_scored": 40, "faults": 70, "peak_alarms_per_minute": 15},
+      "paper_rust_ms": 124.7,
+      "paper_python_ms": 332.44
+    },
+    "large": {
+      "rust": {"alarms": 8528, "conformance_errors": 0, "eval_incidents_scored": 200, "faults": 350},
+      "python": {"alarms": 8604, "baselines": {"earliest_critical": {"top1": 0.65, "top3": 0.65}, "most_alarmed": {"top1": 0.375, "top3": 0.535}, "most_recent_change": {"top1": 0.18, "top3": 0.2}, "random_alarmed": {"top1": 0.285, "top3": 0.545}}, "conformance_errors": 0, "eval_incidents_scored": 200, "faults": 350, "peak_alarms_per_minute": 114},
+      "paper_rust_ms": 429.98,
+      "paper_python_ms": 854.92
+    }
+  },
+  "table4_adult": {
+    "rows.train": [32561, 0],
+    "rows.holdout": [16281, 0],
+    "trtr.auc": [0.908, 3],
+    "sets.synthetic.tstr.auc": [0.882, 3],
+    "sets.control_leaky_bootstrap.tstr.auc": [0.907, 3],
+    "sets.control_naive_independent.tstr.auc": [0.524, 3],
+    "tstr_trtr_auc_ratio": [0.97, 2],
+    "sets.synthetic.fidelity.assoc_2way_mean_abs_diff": [0.076, 3],
+    "sets.control_leaky_bootstrap.fidelity.assoc_2way_mean_abs_diff": [0.003, 3],
+    "sets.control_naive_independent.fidelity.assoc_2way_mean_abs_diff": [0.142, 3],
+    "sets.synthetic.fidelity.assoc_2way_max_abs_diff": [0.556, 3],
+    "sets.synthetic.fidelity.assoc_with_label_mean_abs_diff": [0.006, 3],
+    "sets.synthetic.privacy.mia_auc": [0.503, 3],
+    "sets.control_leaky_bootstrap.privacy.mia_auc": [0.68, 3],
+    "sets.control_naive_independent.privacy.mia_auc": [0.501, 3],
+    "sets.synthetic.privacy.exact_match_synth_to_train": [0.113, 3],
+    "sets.control_leaky_bootstrap.privacy.exact_match_synth_to_train": [1.0, 3],
+    "sets.control_naive_independent.privacy.exact_match_synth_to_train": [0.065, 3],
+    "sets.synthetic.privacy.exact_match_holdout_to_train": [0.495, 3],
+    "sets.synthetic.privacy.dcr_mean_synth_to_train": [1.48, 2],
+    "sets.synthetic.privacy.dcr_mean_holdout_to_train": [0.64, 2]
+  }
+}
