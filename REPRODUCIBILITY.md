@@ -11,7 +11,7 @@ timings can only be re-measured.
 ```bash
 git clone https://github.com/samyama-ai/samyama-synthetic-data-generator.git
 cd samyama-synthetic-data-generator
-pip install numpy pyyaml        # or point PYTHON= at an interpreter that has them
+pip install numpy==2.5.4 pyyaml==6.0.3   # or point PYTHON= at an interpreter that has them
 ./run.sh
 ```
 
@@ -51,7 +51,7 @@ All runs use the default seed `20261019`, the seed the paper reports.
 ## Table IV (`./run.sh --with-adult`)
 
 ```bash
-pip install numpy==2.5.4 scipy==1.18.1 scikit-learn==1.9.1 pyyaml
+pip install numpy==2.5.4 scipy==1.18.1 scikit-learn==1.9.1 pyyaml==6.0.3
 ./run.sh --with-adult           # adds 4 to 8 minutes
 ```
 

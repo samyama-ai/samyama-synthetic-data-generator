@@ -1,0 +1,4 @@
+# Build output of cargo (run.sh builds sdg-rs here).
+/target/
+# Python bytecode.
+__pycache__/
